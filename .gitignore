@@ -1,0 +1,12 @@
+.astro/
+dist/
+.wrangler/
+node_modules/
+
+.env
+.env.*
+
+*.log
+*.tsbuildinfo
+
+.DS_Store

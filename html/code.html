@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DocTalk - Cognitive Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .headline { font-family: 'Manrope', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#5654a8",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#3e1a00",
+                        "on-secondary-fixed-variant": "#4f319c",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-container": "#ab8ffe",
+                        "on-secondary-container": "#3f1e8c",
+                        "primary-container": "#312e81",
+                        "primary-fixed": "#e2dfff",
+                        "secondary-fixed-dim": "#cebdff",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#100563",
+                        "on-tertiary-fixed-variant": "#70380b",
+                        "surface": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "inverse-surface": "#2e3132",
+                        "primary": "#1a146b",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#311300",
+                        "on-primary-container": "#9c9af4",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "tertiary-container": "#5f2b00",
+                        "on-surface-variant": "#474651",
+                        "outline": "#777682",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "outline-variant": "#c8c5d3",
+                        "tertiary-fixed": "#ffdbc7",
+                        "secondary": "#674bb5",
+                        "surface-container-low": "#f3f4f5",
+                        "background": "#f8f9fa",
+                        "inverse-primary": "#c3c0ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-fixed-variant": "#3e3c8f",
+                        "on-secondary-fixed": "#21005e",
+                        "on-tertiary-container": "#de915e",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed": "#e8ddff",
+                        "on-background": "#191c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 py-3 h-16 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-indigo-200/15 dark:border-indigo-800/15 shadow-sm shadow-indigo-900/5 sticky top-0 z-50">
+<div class="flex items-center gap-6">
+<span class="text-xl font-bold text-indigo-900 dark:text-white">DocTalk</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-indigo-700 dark:text-indigo-400 font-semibold text-sm" href="#">Workspace</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium text-sm hover:text-indigo-600 dark:hover:text-indigo-300" href="#">Collaborators</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-lg" data-icon="search">search</span>
+</div>
+<input class="bg-surface-container-high border-none rounded-full py-1.5 pl-10 pr-4 text-sm w-64 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="Search insights..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-4 py-1.5 rounded-xl text-sm font-semibold shadow-md shadow-primary/20 hover:scale-105 transition-all">Share</button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant/30 bg-surface-container-highest" data-alt="close-up profile portrait of a professional woman with a minimalist aesthetic and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuuU5WqXA2CC0cracLf_-uGnHTUDEEGdxWs-xqUdSaT4IidKCDwTlMLpCAgO05K3yJNjn2qaxYsSLVSHPLyxkRrKvqrWOKJ9wB5EyjjteikJ_ovcyox_42FR2ZdN2nMKm_Lj1Zr8bCEZcdBJoU48-0agOp5V4Fpc_DwMJzuJye2w2hzCh5BkXugtemCicMQlrNvtVgSV9VXPY17mu9Ub0r_V0lQTWWcJZY2SZgVm393tyj0RNkEmvdPYRrTRbjU39i53grCSrRPlwz"/>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<!-- SideNavBar (Source Management) -->
+<aside class="flex flex-col h-full py-6 px-4 bg-slate-100 dark:bg-slate-900 w-64 border-r-0 shrink-0">
+<div class="mb-8">
+<div class="text-2xl font-black tracking-tight text-indigo-950 dark:text-white mb-1">DocTalk</div>
+<div class="text-xs font-semibold text-indigo-900/60 dark:text-indigo-300/60 uppercase tracking-widest">Cognitive Workspace</div>
+</div>
+<button class="flex items-center justify-center gap-2 w-full py-3 mb-8 bg-surface-container-lowest text-primary font-bold rounded-xl border border-primary/10 hover:bg-white hover:shadow-lg hover:shadow-primary/5 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span>Upload Document</span>
+</button>
+<div class="space-y-1 mb-10 overflow-y-auto no-scrollbar">
+<div class="flex items-center gap-3 px-3 py-2 text-indigo-700 dark:text-indigo-400 font-bold border-r-2 border-indigo-700 dark:border-indigo-400 bg-slate-200/50 dark:bg-slate-800/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="text-sm">Library</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-500" data-icon="history">history</span>
+<span class="text-sm">Recent</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-500" data-icon="star">star</span>
+<span class="text-sm">Starred</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-500" data-icon="settings">settings</span>
+<span class="text-sm">Settings</span>
+</div>
+</div>
+<div class="mt-auto">
+<h4 class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Active Sources</h4>
+<div class="space-y-2">
+<div class="bg-surface-container-lowest/80 p-3 rounded-xl border border-indigo-100/20 shadow-sm">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="description">description</span>
+<div>
+<p class="text-xs font-bold truncate w-32">Market Analysis 2024.pdf</p>
+<p class="text-[10px] text-slate-500">12 pages • Analyzed</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/40 p-3 rounded-xl border border-transparent hover:bg-surface-container-lowest/80 transition-all cursor-pointer group">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-400 text-lg" data-icon="description">description</span>
+<div>
+<p class="text-xs font-medium text-slate-600 group-hover:text-on-surface truncate w-32">User Research Q3.pdf</p>
+<p class="text-[10px] text-slate-400">45 pages • Ready</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Central Workspace (The Document Sanctuary) -->
+<section class="flex-1 bg-surface-bright p-8 overflow-y-auto no-scrollbar relative">
+<div class="max-w-3xl mx-auto space-y-12 pb-32">
+<!-- Document Header -->
+<header class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Research Project</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="text-outline text-[10px] font-medium uppercase tracking-wider">Modified 2 hours ago</span>
+</div>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight leading-tight">Executive Summary: Q4 Global Tech Expansion</h1>
+<div class="flex items-center gap-4 text-sm text-on-surface-variant font-medium">
+<div class="flex -space-x-2">
+<img alt="Contributor" class="w-6 h-6 rounded-full ring-2 ring-surface-bright" data-alt="Avatar icon for team member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-k3PYmIYC1JvsoVcQI0zftwaLqRurkkede2fQNI82PrGCPEsTRiMV-bAYapOfLgqosj5OgxD9NGAHb5kEEfoLvDkG2pE0bLI-AWPw8bIjlYFu1-x4_vp-X8TXJ2w3g0o_yD1QRUSNeEbrjrKbCdRqghSiGS3cDf8tLTqeMoxGReS-829PHQ5wN8zDbdVc-xB1NJNrKvEHkYD28U5FcID76S7O2H_vN5fnRrsHKimf_-b_bPDH3T-tbEZa8dl5CRKo9BBCmKR61ASV"/>
+<img alt="Contributor" class="w-6 h-6 rounded-full ring-2 ring-surface-bright" data-alt="Avatar icon for team member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu3ujczmNfqqeTzsk43NwaeryPqdKYxFQTfopTGvPlZ--pj5tAbxRiCwbL0LB_j4ozQgDc0fXmYTZX_J2N1YdL3NWdYh9BiiXleqx2NAcOsbaJYEn3m5Z_p_TUStAsgL8tHgeTAKyrPCnSqPh9EJr0__TiGGaGKos90cVRQ2154gVMC7s6Ml-xqIKDMpOwy8q0Jxi3NN6AZ-VfMhmsGK-Ghm4uWZeHt1r2gkAHlRh4xnfzG_bb7wmVwuXKC7Hit4AlRsPQGoZYhmDA"/>
+</div>
+<span>Shared with 4 collaborators</span>
+</div>
+</header>
+<!-- Document Content (Editorial Layout) -->
+<article class="space-y-8 text-on-surface leading-relaxed">
+<p class="text-lg font-medium text-on-surface-variant">
+                        Our research identifies three key pillars for the upcoming fiscal year. These findings are synthesized from 15 internal reports and current market sentiment benchmarks.
+                    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
+<div class="bg-surface-container-lowest p-6 rounded-full border border-outline-variant/10 shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-bold text-primary mb-2">Sustainable Scale</h3>
+<p class="text-sm text-on-surface-variant">Prioritizing operational efficiency over aggressive user acquisition in emerging markets.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-full border border-outline-variant/10 shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+</div>
+<h3 class="font-bold text-primary mb-2">Cognitive Offloading</h3>
+<p class="text-sm text-on-surface-variant">Integrating AI agents to manage repetitive administrative cycles within the core product.</p>
+</div>
+</div>
+<h2 class="text-2xl font-bold tracking-tight mt-12 border-b-2 border-indigo-50 pb-2">Analysis of Core Risks</h2>
+<p class="text-md">
+                        While the expansion projections look promising, geopolitical volatility remains a primary concern for the hardware supply chain. We recommend diversifying vendors by early Q2 to mitigate potential tariffs and shipping delays.
+                    </p>
+<div class="relative rounded-full overflow-hidden h-64 my-8 group">
+<img alt="Market Analysis Map" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="abstract digital data visualization map showing global nodes connected by glowing lines in deep indigo and violet tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUe70gONvIQrRailrkHiVH1H_U0jpMLrW4ifniet5p5dRS1aNdrBZ8jt6Unn1EIwaVHrr1NpL8nRl_IJfBcpMWfBihKr9OtSDJ_du4c-zoI_oKbjRDTR1nE99tznhEA4ti6Pb_NxCGjkRaYfPVIqTnqtoDVoHTWqBUpktTUbDDu1vQ35BiPqA-IhFZ08BOhK9612pw_2hpNzqnPdYq9Y55zHppCiBAw0NbaqaCfrI0E3Dehb9yN8qEblw-Kx16yJXII9JjMIowv8ft"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<p class="text-xs font-bold uppercase tracking-widest">Fig 1.2: Supply Chain Network</p>
+</div>
+</div>
+<p class="text-md">
+                        Data from the <span class="bg-secondary-fixed text-on-secondary-fixed-variant px-1 rounded">Market Analysis 2024.pdf</span> source suggests that consumers are pivoting toward longevity-focused products rather than seasonal upgrades. This shift necessitates a revision of our planned obsolescence strategy.
+                    </p>
+</article>
+</div>
+<!-- Sticky Tool Overlay -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/80 backdrop-blur-xl border border-outline-variant/30 px-4 py-2 rounded-full shadow-2xl z-40">
+<button class="p-2 hover:bg-slate-100 rounded-lg transition-colors material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</button>
+<button class="p-2 hover:bg-slate-100 rounded-lg transition-colors material-symbols-outlined text-on-surface-variant" data-icon="format_bold">format_bold</button>
+<button class="p-2 hover:bg-slate-100 rounded-lg transition-colors material-symbols-outlined text-on-surface-variant" data-icon="link">link</button>
+<div class="w-px h-6 bg-outline-variant/30 mx-1"></div>
+<button class="p-2 hover:bg-slate-100 rounded-lg transition-colors material-symbols-outlined text-on-surface-variant" data-icon="add_comment">add_comment</button>
+<button class="bg-primary text-on-primary px-4 py-1 rounded-full text-xs font-bold shadow-md shadow-primary/20">Analyze</button>
+</div>
+</section>
+<!-- Right Sidebar (AI Chat Interface) -->
+<aside class="w-[400px] flex flex-col bg-surface-container-low h-full shrink-0 border-l border-indigo-200/10">
+<!-- Chat Header -->
+<div class="p-6 border-b border-outline-variant/10">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-bold text-on-surface tracking-tight">AI Assistant</h3>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">System Active</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant font-medium">Ask questions about your selected documents.</p>
+</div>
+<!-- Chat History -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar">
+<!-- Question 1 -->
+<div class="space-y-2">
+<div class="flex justify-end">
+<div class="bg-primary text-on-primary px-4 py-3 rounded-xl rounded-tr-none max-w-[85%] shadow-sm text-sm">
+                            What are the top three risks identified in the Market Analysis source?
+                        </div>
+</div>
+<div class="flex gap-3">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-on-secondary-container text-xs" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-highest text-on-surface px-4 py-3 rounded-xl rounded-tl-none max-w-[85%] shadow-sm text-sm leading-relaxed">
+                            Based on <span class="font-bold text-primary">Market Analysis 2024.pdf</span>, the top three risks are:
+                            <ul class="list-disc pl-4 mt-2 space-y-1">
+<li>Supply chain geopolitical volatility.</li>
+<li>Shift in consumer behavior toward product longevity.</li>
+<li>Rising interest rates affecting capital expenditure.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Question 2 -->
+<div class="space-y-2">
+<div class="flex justify-end">
+<div class="bg-primary text-on-primary px-4 py-3 rounded-xl rounded-tr-none max-w-[85%] shadow-sm text-sm">
+                            Summarize the "Sustainable Scale" section in two sentences.
+                        </div>
+</div>
+<div class="flex gap-3">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-on-secondary-container text-xs" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-highest text-on-surface px-4 py-3 rounded-xl rounded-tl-none max-w-[85%] shadow-sm text-sm leading-relaxed">
+                            Sustainable Scale focuses on achieving profitability in emerging markets through operational efficiency rather than high-cost user acquisition. The strategy aims for long-term stability by optimizing existing infrastructure over rapid horizontal expansion.
+                        </div>
+</div>
+</div>
+<!-- Suggestion Chips -->
+<div class="flex flex-wrap gap-2 pt-4">
+<button class="bg-secondary-fixed text-on-secondary-fixed-variant text-[11px] font-semibold px-3 py-1.5 rounded-full border border-secondary-fixed-dim/20 hover:bg-secondary-fixed-dim transition-colors">Compare with Q3 Research</button>
+<button class="bg-secondary-fixed text-on-secondary-fixed-variant text-[11px] font-semibold px-3 py-1.5 rounded-full border border-secondary-fixed-dim/20 hover:bg-secondary-fixed-dim transition-colors">Check Citation</button>
+</div>
+</div>
+<!-- Chat Input Area -->
+<div class="p-6 bg-surface-container-low">
+<div class="relative">
+<div class="absolute inset-0 bg-surface-container-high rounded-full -m-2 opacity-50 blur-xl"></div>
+<div class="relative bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-lg shadow-indigo-900/5 p-2 focus-within:ring-2 focus-within:ring-primary/10 transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-sm py-2 px-3 resize-none no-scrollbar min-h-[44px] max-h-[120px]" placeholder="Ask DocTalk anything..." rows="1"></textarea>
+<div class="flex items-center justify-between px-2 pt-1 pb-1">
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="attach_file">attach_file</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="mic">mic</span>
+</button>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary p-2 rounded-lg shadow-sm hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<p class="text-[10px] text-center text-outline mt-4 font-medium">AI can make mistakes. Verify important information.</p>
+</div>
+</aside>
+</main>
+</body></html>
